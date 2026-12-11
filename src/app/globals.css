@@ -1,0 +1,30 @@
+@import "tailwindcss";
+
+/* Ink on paper; teal X and vermilion O. Both pass AA (>=4.5:1) on paper. */
+@theme {
+  --color-paper: #f6f2e9;
+  --color-ink: #1c2530;
+  --color-x: #0b5d5b;
+  --color-o: #b03a1c;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+.draw {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: draw 220ms ease-out forwards;
+}
+
+@keyframes draw {
+  to { stroke-dashoffset: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .draw { animation: none; stroke-dashoffset: 0; }
+  * { transition: none !important; }
+}
